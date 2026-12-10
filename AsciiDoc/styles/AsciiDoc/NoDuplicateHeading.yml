@@ -1,0 +1,18 @@
+extends: metric
+message: "Another section beside this one has the same title."
+level: warning
+scope: 'raw & doc(:heading)'
+# `heading_seen_beside` is how many sections above this one, under the
+# same parent, have its title.
+formula: heading_seen_beside > 0
+tests:
+  - name: fires
+    format: adoc
+    input: "= Title\n\n== Setup\n\nText.\n\n== Setup\n\nText.\n"
+    want: |
+      7:1:AsciiDoc.NoDuplicateHeading:Another section beside this one has the same title.
+
+  - name: clean
+    format: adoc
+    input: "= Title\n\n== One\n\n=== Details\n\nText.\n\n== Two\n\n=== Details\n\nText.\n"
+    want: ""

@@ -1,0 +1,20 @@
+extends: existence
+message: "Leave one blank line, not several."
+level: warning
+nonword: true
+scope: 'raw & ~doc(pre)'
+tokens:
+  - '(?<=\n)(?<!\S[ \t]*\n)[ \t]*\n'
+action:
+  name: remove
+tests:
+  - name: fires
+    format: adoc
+    input: "= Title\n\n\nText.\n"
+    want: |
+      3:1:AsciiDoc.NoMultipleBlanks:Leave one blank line, not several.
+
+  - name: clean
+    format: adoc
+    input: "= Title\n\nText.\n\n----\na\n\n\nb\n----\n"
+    want: ""

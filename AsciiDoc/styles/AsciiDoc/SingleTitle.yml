@@ -1,0 +1,18 @@
+extends: metric
+message: "A document has one title: start a section with '=='."
+level: warning
+# `heading_prev` is the level of the heading before this one: 0 for the
+# page's first, which is its title.
+scope: 'raw & doc(:heading)'
+formula: heading_level == 1 && heading_prev > 0
+tests:
+  - name: fires
+    format: adoc
+    input: "= Title\n\nText.\n\n= Another\n\nText.\n"
+    want: |
+      5:1:AsciiDoc.SingleTitle:A document has one title: start a section with '=='.
+
+  - name: clean
+    format: adoc
+    input: "= Title\n\n== One\n\nText.\n"
+    want: ""

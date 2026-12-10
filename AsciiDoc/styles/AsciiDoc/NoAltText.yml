@@ -1,0 +1,19 @@
+extends: existence
+message: "Give the image alternative text."
+level: warning
+nonword: true
+# An image with nothing in its brackets, or attributes and no text.
+scope: meta.class.noalt
+tokens:
+  - '\S+'
+tests:
+  - name: fires
+    format: adoc
+    input: "= Title\n\nimage::a.png[]\n"
+    want: |
+      3:8:AsciiDoc.NoAltText:Give the image alternative text.
+
+  - name: clean
+    format: adoc
+    input: "= Title\n\nimage::a.png[A diagram]\n\nimage::b.png[alt=A chart,width=200]\n"
+    want: ""

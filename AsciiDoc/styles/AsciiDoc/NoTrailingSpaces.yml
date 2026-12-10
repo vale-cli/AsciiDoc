@@ -1,0 +1,20 @@
+extends: existence
+message: "Remove the trailing space."
+level: warning
+nonword: true
+scope: 'raw & ~doc(pre)'
+tokens:
+  - '(?<![ \t])[ \t]+$'
+action:
+  name: remove
+tests:
+  - name: fires
+    format: adoc
+    input: "= Title\n\nText. \n"
+    want: |
+      3:6:AsciiDoc.NoTrailingSpaces:Remove the trailing space.
+
+  - name: clean
+    format: adoc
+    input: "= Title\n\nA break +\nhere.\n\n----\ncode  \n----\n"
+    want: ""

@@ -1,0 +1,16 @@
+extends: metric
+message: "Don't skip a section level."
+level: warning
+scope: 'raw & doc(:heading)'
+formula: heading_prev > 0 && heading_level > heading_prev + 1
+tests:
+  - name: fires
+    format: adoc
+    input: "= Title\n\n== One\n\n==== Three\n\nText.\n"
+    want: |
+      5:1:AsciiDoc.HeadingIncrement:Don't skip a section level.
+
+  - name: clean
+    format: adoc
+    input: "= Title\n\n== One\n\n=== Two\n\n== Another\n\nText.\n"
+    want: ""
