@@ -27,8 +27,8 @@ script: |
       if kinds[string(d)] == "*" || kinds[string(d)] == "-" { above++ }
     }
     want := text.repeat("*", above + 1)
-    // Under a numbered list, the asterisks may count every level.
-    if (kind == "-" && above > 0) || (kind == "*" && written != want && len(written) != b.list_depth + 1) {
+    // Under a numbered list, the asterisks may count its levels too.
+    if (kind == "-" && above > 0) || (kind == "*" && (len(written) < above + 1 || len(written) > b.list_depth + 1)) {
       matches = append(matches, {begin: b.begin + m[0][1].begin, end: b.begin + m[0][1].end, args: ["'" + want + "'"], fix: want})
     }
   }
@@ -43,5 +43,5 @@ tests:
 
   - name: clean
     format: adoc
-    input: "= Title\n\n* one\n** nested\n*** deeper\n* two\n\nText.\n\n- a\n- b\n\nText.\n\n. first\n* inside\n. second\n** inside\n"
+    input: "= Title\n\n* one\n** nested\n*** deeper\n* two\n\nText.\n\n- a\n- b\n\nText.\n\n. first\n* inside\n. second\n** inside\n\nText.\n\n. a\n.. b\n** c\n"
     want: ""
