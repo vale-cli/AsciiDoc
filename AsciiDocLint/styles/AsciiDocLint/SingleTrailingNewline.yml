@@ -14,7 +14,7 @@ tests:
     format: adoc
     input: "= Title\n\nText."
     want: |
-      3:5:AsciiDoc.SingleTrailingNewline:End the file with a newline.
+      3:5:AsciiDocLint.SingleTrailingNewline:End the file with a newline.
 
   - name: clean
     format: adoc

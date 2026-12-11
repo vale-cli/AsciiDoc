@@ -6,7 +6,7 @@ level: error
 # runs to the end of the page: it is reported where it opens.
 scope: raw
 script: |
-  blocks := import("AsciiDoc/lib/blocks")
+  blocks := import("AsciiDocLint/lib/blocks")
   matches := []
   for d in blocks.delimiters(lines) {
     if d.opens && !d.closed {
@@ -18,13 +18,13 @@ tests:
     format: adoc
     input: "= Title\n\n-----\ncode\n----\n\nText.\n"
     want: |
-      3:1:AsciiDoc.DelimiterMatch:Close this block with the delimiter that opens it, at the same length.
+      3:1:AsciiDocLint.DelimiterMatch:Close this block with the delimiter that opens it, at the same length.
 
   - name: never closed
     format: adoc
     input: "= Title\n\n****\nA sidebar.\n\nText.\n"
     want: |
-      3:1:AsciiDoc.DelimiterMatch:Close this block with the delimiter that opens it, at the same length.
+      3:1:AsciiDocLint.DelimiterMatch:Close this block with the delimiter that opens it, at the same length.
 
   - name: clean
     format: adoc

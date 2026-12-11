@@ -20,7 +20,7 @@ tests:
     format: adoc
     input: "= Title\n\n== One\n\n==== Three\n\nText.\n"
     want: |
-      5:1:AsciiDoc.HeadingIncrement:Don't skip a section level.
+      5:1:AsciiDocLint.HeadingIncrement:Don't skip a section level.
 
   - name: clean
     format: adoc

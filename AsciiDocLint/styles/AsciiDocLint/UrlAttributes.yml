@@ -19,7 +19,7 @@ tests:
     format: adoc
     input: "= Title\n\nSee https://example.com/docs[the docs].\nAgain, https://example.com/docs[the docs].\n"
     want: |
-      4:8:AsciiDoc.UrlAttributes:Keep 'https://example.com/docs' in an attribute: the page writes it more than once.
+      4:8:AsciiDocLint.UrlAttributes:Keep 'https://example.com/docs' in an attribute: the page writes it more than once.
 
   - name: clean
     format: adoc

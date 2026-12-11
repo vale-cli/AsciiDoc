@@ -11,7 +11,7 @@ tests:
     format: adoc
     input: "= Title\n:toc:\n\nText.\n"
     want: |
-      1:1:AsciiDoc.AuthorLine:Follow the document's title with its author.
+      1:1:AsciiDocLint.AuthorLine:Follow the document's title with its author.
 
   - name: clean
     format: adoc

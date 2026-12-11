@@ -6,4 +6,4 @@ set -eu
 root=$(cd "$(dirname "$0")" && pwd)
 vale=${VALE:-vale}
 
-cd "$root" && "$vale" test AsciiDoc
+cd "$root" && "$vale" test AsciiDocLint

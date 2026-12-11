@@ -4,6 +4,8 @@ Markup rules for AsciiDoc as a [Vale](https://github.com/vale-cli/vale) style: t
 
 This style is for teams that already run Vale and want their markup rules in the same pass as their prose rules.
 
+The style is named `AsciiDocLint`. It's written from the practices above, and it isn't a port of another linter.
+
 ## Getting Started
 
 Add the package to your configuration file and run `vale sync`:
@@ -12,10 +14,10 @@ Add the package to your configuration file and run `vale sync`:
 StylesPath = styles
 MinAlertLevel = suggestion
 
-Packages = AsciiDoc
+Packages = AsciiDocLint
 
 [*.{adoc,asciidoc}]
-BasedOnStyles = AsciiDoc
+BasedOnStyles = AsciiDocLint
 ```
 
 ## Rules
@@ -57,9 +59,9 @@ The practices also ask that two lists side by side be split with `//-`. A rule c
 A rule is switched on or off, or given a level, as any Vale rule is:
 
 ```ini
-AsciiDoc.AuthorLine = YES
-AsciiDoc.SentencePerLine = NO
-AsciiDoc.DelimiterMatch = warning
+AsciiDocLint.AuthorLine = YES
+AsciiDocLint.SentencePerLine = NO
+AsciiDocLint.DelimiterMatch = warning
 ```
 
 ## Fixes

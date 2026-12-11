@@ -12,8 +12,8 @@ tests:
     format: adoc
     input: "= Title\n:issues: https://example.com/issues\n:url-docs: https://example.com/docs\n\nStep {counter:step} and {counter:cnt-step}.\n"
     want: |
-      2:2:AsciiDoc.AttributePrefix:Name this attribute for what it holds: 'url-' for a URL, 'cnt-' for a counter.
-      5:15:AsciiDoc.AttributePrefix:Name this attribute for what it holds: 'url-' for a URL, 'cnt-' for a counter.
+      2:2:AsciiDocLint.AttributePrefix:Name this attribute for what it holds: 'url-' for a URL, 'cnt-' for a counter.
+      5:15:AsciiDocLint.AttributePrefix:Name this attribute for what it holds: 'url-' for a URL, 'cnt-' for a counter.
 
   - name: clean
     format: adoc

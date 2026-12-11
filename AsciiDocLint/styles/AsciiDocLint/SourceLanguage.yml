@@ -9,7 +9,7 @@ tests:
     format: adoc
     input: "= Title\n\n[source]\n----\nx = 1\n----\n"
     want: |
-      3:1:AsciiDoc.SourceLanguage:Say what language the listing is in: '[source,ruby]'.
+      3:1:AsciiDocLint.SourceLanguage:Say what language the listing is in: '[source,ruby]'.
 
   - name: clean
     format: adoc

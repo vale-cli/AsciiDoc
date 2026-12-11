@@ -15,13 +15,13 @@ tests:
     format: adoc
     input: "This is one. This is two.\n"
     want: |
-      1:13:AsciiDoc.SentencePerLine:Write one sentence per line.
+      1:13:AsciiDocLint.SentencePerLine:Write one sentence per line.
 
   - name: a sentence over two lines
     format: adoc
     input: "This sentence runs\nover a line.\n"
     want: |
-      1:19:AsciiDoc.SentencePerLine:Write one sentence per line.
+      1:19:AsciiDocLint.SentencePerLine:Write one sentence per line.
 
   - name: clean
     format: adoc

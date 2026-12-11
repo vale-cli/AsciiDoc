@@ -12,7 +12,7 @@ tests:
     format: adoc
     input: "= Title\n\nText. \n"
     want: |
-      3:6:AsciiDoc.NoTrailingSpaces:Remove the trailing space.
+      3:6:AsciiDocLint.NoTrailingSpaces:Remove the trailing space.
 
   - name: clean
     format: adoc

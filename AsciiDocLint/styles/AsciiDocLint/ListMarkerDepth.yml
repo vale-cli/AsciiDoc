@@ -37,9 +37,9 @@ tests:
     format: adoc
     input: "= Title\n\n* one\n- nested\n* two\n\nText.\n\n*** first\n* inside\n"
     want: |
-      4:1:AsciiDoc.ListMarkerDepth:Mark this item with '**'.
-      9:1:AsciiDoc.ListMarkerDepth:Mark this item with '*'.
-      10:1:AsciiDoc.ListMarkerDepth:Mark this item with '**'.
+      4:1:AsciiDocLint.ListMarkerDepth:Mark this item with '**'.
+      9:1:AsciiDocLint.ListMarkerDepth:Mark this item with '*'.
+      10:1:AsciiDocLint.ListMarkerDepth:Mark this item with '**'.
 
   - name: clean
     format: adoc

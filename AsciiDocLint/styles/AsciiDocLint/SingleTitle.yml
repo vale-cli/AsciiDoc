@@ -10,7 +10,7 @@ tests:
     format: adoc
     input: "= Title\n\nText.\n\n= Another\n\nText.\n"
     want: |
-      5:1:AsciiDoc.SingleTitle:A document has one title: start a section with '=='.
+      5:1:AsciiDocLint.SingleTitle:A document has one title: start a section with '=='.
 
   - name: clean
     format: adoc
