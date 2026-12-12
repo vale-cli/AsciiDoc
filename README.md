@@ -1,5 +1,17 @@
 # AsciiDoc [![Build + Test](https://github.com/vale-cli/AsciiDoc/actions/workflows/main.yml/badge.svg)](https://github.com/vale-cli/AsciiDoc/actions/workflows/main.yml) ![Vale version](https://img.shields.io/badge/vale-%3E%3D%20v3.31.0-blue.svg) ![license](https://img.shields.io/github/license/mashape/apistatus.svg)
 
+> [!IMPORTANT]
+> This package is deprecated. Its rules are now part of [Markup](https://github.com/vale-cli/Markup), which holds the markup rules for every format Vale reads. This repository gets no further changes.
+
+The `AsciiDocLint` style is there with the same name, so a project switches by changing one line:
+
+```ini
+Packages = Markup
+
+[*.{adoc,asciidoc}]
+BasedOnStyles = AsciiDocLint
+```
+
 Markup rules for AsciiDoc as a [Vale](https://github.com/vale-cli/vale) style: the [Asciidoctor recommended practices](https://asciidoctor.org/docs/asciidoc-recommended-practices/), and the structural checks a page in any format is held to.
 
 This style is for teams that already run Vale and want their markup rules in the same pass as their prose rules.
