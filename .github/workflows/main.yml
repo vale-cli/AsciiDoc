@@ -13,11 +13,7 @@ jobs:
       # The license travels inside the archive users install.
       - run: cp LICENSE AsciiDocLint/
 
-      # GitHub serves the asset for `asciidoclint.zip` too, and Vale looks for a
-      # directory named after the URL, so the archive carries both spellings.
-      # The copy needs the runner's case-sensitive filesystem.
-      - run: cp -r AsciiDocLint asciidoclint
-      - run: zip -r AsciiDocLint.zip AsciiDocLint asciidoclint -x "*.DS_Store"
+      - run: zip -r AsciiDocLint.zip AsciiDocLint -x "*.DS_Store"
 
       - name: Upload style to release
         uses: svenstaro/upload-release-action@v2
